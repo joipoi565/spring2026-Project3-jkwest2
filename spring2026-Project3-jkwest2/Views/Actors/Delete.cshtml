@@ -1,0 +1,20 @@
+@model Actor
+
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Delete</p>
+        <h1>Remove Actor</h1>
+        <p>This also clears the actor’s movie links so the site stays stable.</p>
+    </div>
+</section>
+
+<div class="detail-shell">
+    <h2>@Model.Name</h2>
+    <p>@Model.Gender • Age @Model.Age</p>
+    <p>@Model.ActorMovies.Count related movie link(s)</p>
+    <form asp-action="Delete" class="action-row mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete Actor</button>
+        <a asp-action="Index" class="btn btn-outline-light">Cancel</a>
+    </form>
+</div>

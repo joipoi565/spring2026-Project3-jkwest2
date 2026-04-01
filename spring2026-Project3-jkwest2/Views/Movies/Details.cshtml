@@ -1,0 +1,73 @@
+@model MovieDetailsViewModel
+
+@{
+    var posterUrl = ImageDataUrlHelper.ToDataUrl(Model.Movie.Poster, Model.Movie.PosterContentType);
+}
+
+<section class="detail-hero">
+    @if (!string.IsNullOrWhiteSpace(posterUrl))
+    {
+        <img src="@posterUrl" alt="@Model.Movie.Title poster" class="detail-poster" />
+    }
+    <div class="detail-copy">
+        <p class="eyebrow">Movie Details</p>
+        <h1>@Model.Movie.Title</h1>
+        <p class="detail-meta">@Model.Movie.Genre • @Model.Movie.ReleaseYear</p>
+        <p><a href="@Model.Movie.ImdbUrl" target="_blank" rel="noopener noreferrer">Open IMDB page</a></p>
+        <div class="action-row">
+            <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Movie.Id">Edit</a>
+            <a class="btn btn-outline-light" asp-controller="ActorMovies" asp-action="Create">Add Actor Link</a>
+        </div>
+    </div>
+</section>
+
+<section class="detail-shell">
+    <h2>Cast</h2>
+    @if (Model.Actors.Count == 0)
+    {
+        <p>No actors linked yet.</p>
+    }
+    else
+    {
+        <ul class="link-list">
+        @foreach (var actor in Model.Actors)
+        {
+            <li><a asp-controller="Actors" asp-action="Details" asp-route-id="@actor.Id">@actor.Name</a></li>
+        }
+        </ul>
+    }
+</section>
+
+<section class="detail-shell">
+    <div class="table-heading">
+        <div>
+            <p class="eyebrow">AI Reviews</p>
+            <h2>Average Overall Sentiment: @Model.AverageSentimentLabel (@Model.AverageCompoundScore.ToString("0.00"))</h2>
+        </div>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.AiMessage))
+    {
+        <div class="alert alert-warning">@Model.AiMessage</div>
+    }
+
+    <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>AI Generated Review</th>
+                    <th>Vader Sentiment</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var row in Model.ReviewRows)
+            {
+                <tr>
+                    <td>@row.Text</td>
+                    <td>@row.SentimentLabel (@row.CompoundScore.ToString("0.00"))</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

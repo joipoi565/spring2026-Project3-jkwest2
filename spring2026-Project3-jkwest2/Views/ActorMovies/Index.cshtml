@@ -1,0 +1,38 @@
+@model IEnumerable<ActorMovie>
+
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Relationship Manager</p>
+        <h1>Actor-Movie Links</h1>
+        <p>Create, edit, and remove the connections between actors and the movies they appear in.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Add Relationship</a>
+</section>
+
+<div class="detail-shell">
+    <div class="table-responsive">
+        <table class="table table-dark table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Actor</th>
+                    <th>Movie</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @foreach (var relationship in Model)
+            {
+                <tr>
+                    <td>@relationship.Actor?.Name</td>
+                    <td>@relationship.Movie?.Title</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-light" asp-action="Details" asp-route-id="@relationship.Id">Details</a>
+                        <a class="btn btn-sm btn-outline-light" asp-action="Edit" asp-route-id="@relationship.Id">Edit</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@relationship.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

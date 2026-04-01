@@ -1,0 +1,45 @@
+@model HomeViewModel
+
+<section class="hero-panel">
+    <div class="hero-copy">
+        <p class="eyebrow">Movie and Actor Management</p>
+        <h1>Track cast lists, generate AI commentary, and measure the mood behind every title.</h1>
+        <p class="hero-text">
+            CinemaScope Archive is a polished ASP.NET MVC site for managing movies, actors, and their relationships.
+            Every details page can pair AI-generated writing with Vader sentiment analysis so the data feels alive.
+        </p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" asp-controller="Movies" asp-action="Index">Explore Movies</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Actors" asp-action="Index">Browse Actors</a>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <article class="stat-card">
+            <span class="stat-label">Movies Seeded</span>
+            <strong>@Model.MovieCount</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Actors Seeded</span>
+            <strong>@Model.ActorCount</strong>
+        </article>
+        <article class="stat-card">
+            <span class="stat-label">Relationships</span>
+            <strong>@Model.RelationshipCount</strong>
+        </article>
+    </div>
+</section>
+
+<section class="feature-grid">
+    <article class="feature-card">
+        <h2>Movie Detail Intelligence</h2>
+        <p>Each movie page lists the cast, generates five AI-written reviews in one call, and scores each review with VaderSharp2.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Actor Sentiment Dashboard</h2>
+        <p>Each actor page lists connected movies, generates ten AI tweets in one call, and summarizes the overall tone.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Safe Relationship Management</h2>
+        <p>Duplicate actor-movie entries are blocked, and deleting a movie or actor won’t crash the app when links already exist.</p>
+    </article>
+</section>

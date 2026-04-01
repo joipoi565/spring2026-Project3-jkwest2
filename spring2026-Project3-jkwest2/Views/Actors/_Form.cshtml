@@ -1,0 +1,37 @@
+@model ActorFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="editor-grid">
+    <div class="editor-main">
+        <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" />
+            <span asp-validation-for="Name" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Gender" class="form-label"></label>
+            <input asp-for="Gender" class="form-control" />
+            <span asp-validation-for="Gender" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Age" class="form-label"></label>
+            <input asp-for="Age" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="ImdbUrl" class="form-label"></label>
+            <input asp-for="ImdbUrl" class="form-control" />
+            <span asp-validation-for="ImdbUrl" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="PhotoFile" class="form-label"></label>
+            <input asp-for="PhotoFile" class="form-control" data-preview-input data-preview-target="#actor-preview" />
+            <span asp-validation-for="PhotoFile" class="text-danger"></span>
+        </div>
+    </div>
+    <aside class="preview-panel">
+        <p class="preview-label">Photo Preview</p>
+        <img id="actor-preview" src="@Model.ExistingPhotoDataUrl" alt="Actor preview" class="preview-image @(string.IsNullOrWhiteSpace(Model.ExistingPhotoDataUrl) ? "is-hidden" : string.Empty)" />
+        <p class="preview-hint">If you skip the upload, the app stores a generated SVG profile image in the database.</p>
+    </aside>
+</div>

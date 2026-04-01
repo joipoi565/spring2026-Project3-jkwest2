@@ -1,0 +1,17 @@
+@model ActorMovie
+
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Relationship Details</p>
+        <h1>@Model.Actor?.Name ↔ @Model.Movie?.Title</h1>
+    </div>
+</section>
+
+<div class="detail-shell">
+    <p><strong>Actor:</strong> @Model.Actor?.Name</p>
+    <p><strong>Movie:</strong> @Model.Movie?.Title</p>
+    <div class="action-row">
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+        <a class="btn btn-outline-light" asp-action="Index">Back to List</a>
+    </div>
+</div>

@@ -1,0 +1,34 @@
+@model IEnumerable<Movie>
+
+<section class="page-header">
+    <div>
+        <p class="eyebrow">Collection</p>
+        <h1>Movies</h1>
+        <p>Manage the catalog, posters, cast links, and AI review analysis for each movie.</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">Add Movie</a>
+</section>
+
+<div class="card-grid">
+@foreach (var movie in Model)
+{
+    var posterUrl = ImageDataUrlHelper.ToDataUrl(movie.Poster, movie.PosterContentType);
+    <article class="media-card">
+        @if (!string.IsNullOrWhiteSpace(posterUrl))
+        {
+            <img src="@posterUrl" alt="@movie.Title poster" class="media-card-image" />
+        }
+        <div class="media-card-body">
+            <span class="badge rounded-pill text-bg-light">@movie.Genre</span>
+            <h2>@movie.Title</h2>
+            <p>@movie.ReleaseYear</p>
+            <p>@movie.ActorMovies.Count cast link(s)</p>
+            <div class="action-row">
+                <a class="btn btn-sm btn-outline-light" asp-action="Details" asp-route-id="@movie.Id">Details</a>
+                <a class="btn btn-sm btn-outline-light" asp-action="Edit" asp-route-id="@movie.Id">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@movie.Id">Delete</a>
+            </div>
+        </div>
+    </article>
+}
+</div>

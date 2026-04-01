@@ -1,0 +1,27 @@
+@using Microsoft.AspNetCore.Identity
+@using spring2026_Project3_jkwest2.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav align-items-lg-center gap-lg-2">
+@if (SignInManager.IsSignedIn(User))
+{
+    <li class="nav-item">
+        <span class="nav-link">Hello @UserManager.GetUserName(User)</span>
+    </li>
+    <li class="nav-item">
+        <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home")">
+            <button type="submit" class="btn btn-outline-light btn-sm">Log out</button>
+        </form>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="btn btn-outline-light btn-sm" asp-area="Identity" asp-page="/Account/Register">Register</a>
+    </li>
+    <li class="nav-item">
+        <a class="btn btn-light btn-sm" asp-area="Identity" asp-page="/Account/Login">Log in</a>
+    </li>
+}
+</ul>
